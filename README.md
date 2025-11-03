@@ -33,13 +33,9 @@ CREATE TABLE users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(100) UNIQUE NOT NULL,
     password VARCHAR(100) NOT NULL,
+    role VARCHAR(10) CHECK (role IN ('admin', 'user')) DEFAULT 'user',
     balance DECIMAL(10,2) DEFAULT 0.00
 );
 
-CREATE TABLE admin (
-    id SERIAL PRIMARY KEY,
-    username VARCHAR(100) UNIQUE NOT NULL,
-    password VARCHAR(100) NOT NULL
-);
 
-INSERT INTO admin (username, password) VALUES ('admin', 'admin123');
+INSERT INTO users (username, password, role) VALUES ('admin', 'admin123', 'admin');
